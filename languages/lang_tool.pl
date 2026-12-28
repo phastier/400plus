@@ -178,7 +178,6 @@ print OF "; Languages for 400plus\n";
 print OF ";\n";
 print OF "; info for translators: http://code.google.com/p/400plus/wiki/TranslatorsGuide\n";
 print OF ";\n";
-print OF "; generated on: ".scalar(localtime())."\n";
 print OF ";\n\n";
 
 foreach(sort keys (%out_hash)) {

@@ -187,9 +187,9 @@ void menu_event(menu_event_t event) {
 	menu_t     *menu = current_menu;
 	menupage_t *page = menu->current_page;
 
-	if (page->actions && page->actions[event])
+	if (page->actions[event])
 		page->actions[event](menu);
-	else if (menu->actions && menu->actions[event])
+	else if (menu->actions[event])
 		menu->actions[event](menu);
 }
 

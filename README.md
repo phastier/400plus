@@ -56,3 +56,38 @@ We have the following support channels:
   * The [issues page](https://github.com/400plus/400plus/issues) in this site.
   * The [official board](http://chdk.setepontos.com/index.php?board=33.0) at the [CHDK forums](http://chdk.setepontos.com/) (see the [main thread](http://chdk.setepontos.com/index.php?topic=3290.0) first).
   * We even have a [mailing list](http://groups.google.com/group/400plus) available.
+
+## Building on Apple Silicon
+
+This branch targets the EOS 400D / XTi (ARM946E-S, ARMv5TE, ARM state,
+little-endian, software floating point). The build was tested with native
+macOS GNU Make 3.81 and Homebrew GNU Make 4.4.1, Arm GCC 16.2 and Binutils
+2.47. Perl is required. The only linked compiler library is libgcc.
+
+```sh
+brew install arm-none-eabi-gcc
+make -j4
+make check
+```
+
+The default target builds and checks `AUTOEXEC.BIN` and generates
+`languages.ini`. It never installs anything. Inspect `AUTOEXEC.arm.elf`
+and `autoexec.map` for symbols and memory usage. Use `make clean` before
+switching toolchain versions. Override `CROSS_COMPILE` for a different
+GNU Arm toolchain. Use `make template` only to regenerate the tracked
+translation template.
+
+`make RELEASE=20160404-10` selects release code and embeds the given label.
+Use a distinct label for local experiments. The separate `make release
+RELEASE=...` packaging target archives the Git index, including staged
+changes but excluding unstaged edits. It requires Git and zip.
+
+The loader copies 128 KiB to 0x7E0000. There is no C runtime startup,
+so the flat image includes explicit zeros for static storage. The linker
+enforces the memory limit. The checker verifies the architecture, entry
+point, branch to main, symbol resolution, layout, zeroed storage and
+agreement between ELF and BIN.
+
+**Experimental build.** These checks cannot establish compatibility with
+Canon firmware, VxWorks or previously saved settings. Do not install this
+build on a camera until those checks and a hardware test plan are complete.

@@ -462,7 +462,7 @@ uint32_t cache_locked(void)
 	return status;
 }
 
-inline void cache_lock(void)
+void cache_lock(void)
 {
 	icache_lock();
 	dcache_lock();
