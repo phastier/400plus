@@ -1,6 +1,25 @@
 # 400plus
 A firmware hack for the Canon 400D / XTi digital camera
 
+## Modernizing 400plus
+
+I’m [Philippe (@phastier)](https://github.com/phastier). I started this fork
+to keep 400plus buildable on current hardware, starting with my Apple Silicon
+Mac and my Canon EOS 400D. It builds on the work of the
+[original 400plus contributors](https://github.com/400plus/400plus)
+at tag `20160404-10`.
+
+I’m working with **ChatGPT (OpenAI Codex)** to audit the code, implement
+changes, run build tests and document the results. I review the changes
+and decide what to publish.
+
+**Experimental.** The first milestone is a reproducible build on Apple
+Silicon. The resulting image passes static checks, but has yet to be tested
+on the camera. Please do not install it on your 400D.
+
+See the [fork changelog](CHANGELOG.md) for what changed, how we tested it
+and what remains open, or jump to [build instructions](#building-on-apple-silicon).
+
 ## About
 
 `400plus` is a free firmware enhancement software which offers additional functionality and capabilities for your Canon 400D/XTi camera, in both a non-destructive and non-permanent way. It works by loading into your camera's memory automatically upon boot-up to enhance the native camera firmware; but it is not a permanent firmware upgrade, and can easily be removed.
