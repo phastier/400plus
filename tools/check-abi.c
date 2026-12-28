@@ -60,8 +60,11 @@ OFFSET(cmodes_config_t, assign, 600);
 SIZE(snapshot_t, 948);
 OFFSET(snapshot_t, settings, 404);
 OFFSET(snapshot_t, menu_order, 680);
-SIZE(script_t, 1);
-SIZE(persist_t, 16);
-OFFSET(persist_t, last_script, 1);
-OFFSET(persist_t, last_page, 4);
-OFFSET(persist_t, last_aeb, 12);
+/* 20160404-10 writes a 4-byte version followed by this 20-byte payload. */
+SIZE(persist_t, 20);
+SIZE(((persist_t *)0)->last_script, 4);
+OFFSET(persist_t, ev_comp, 0);
+OFFSET(persist_t, last_script, 4);
+OFFSET(persist_t, last_page, 8);
+OFFSET(persist_t, aeb, 12);
+OFFSET(persist_t, last_aeb, 16);

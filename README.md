@@ -20,6 +20,13 @@ on the camera. Please do not install it on your 400D.
 See the [fork changelog](CHANGELOG.md) for what changed, how we tested it
 and what remains open, or jump to [build instructions](#building-on-apple-silicon).
 
+### Future work
+
+A native macOS companion app is planned for preparing CompactFlash cards.
+The proposed first version would identify the card and camera model,
+back up the existing files, copy a compatible build and verify it by
+reading the files back before ejecting the card. This is a roadmap item.
+
 ## About
 
 `400plus` is a free firmware enhancement software which offers additional functionality and capabilities for your Canon 400D/XTi camera, in both a non-destructive and non-permanent way. It works by loading into your camera's memory automatically upon boot-up to enhance the native camera firmware; but it is not a permanent firmware upgrade, and can easily be removed.
@@ -110,8 +117,8 @@ agreement between ELF and BIN.
 Run `make check-abi` to check the target C types, structure layouts and
 selected function declarations without linking an image. `make check`
 also checks 14 absolute Canon and VxWorks symbol addresses in the ELF.
-These checks use the source declarations and the GCC 16 build as a
-baseline. See the [saved file layout notes](CHANGELOG.md#saved-file-layouts)
+These checks use the source declarations, the GCC 16 build and selected
+observations from the original 20160404-10 binary. See the [saved file layout notes](CHANGELOG.md#saved-file-layouts)
 before reusing settings from older builds.
 
 **Experimental build.** These checks cannot establish compatibility with
