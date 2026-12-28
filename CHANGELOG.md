@@ -6,6 +6,45 @@ tag. The original camera features are listed in the [README](README.md#features)
 
 ## Unreleased
 
+### 2026-12-28 — ABI and memory layout checks
+
+#### Changes
+
+- Added [compile-time ABI checks](tools/check-abi.c) to `make check`.
+  `make check-abi` runs them separately without adding code to the image.
+  They cover ARM target options, C type widths, camera structures,
+  selected task, queue and file declarations, and saved records.
+- Added checks for 14 absolute RAM and ROM symbol addresses in the ELF
+  against the assembly stubs from `20160404-10`.
+
+#### Saved file layouts
+
+Expected bytes written by the current build, including the four-byte
+version word. These are record lengths, not measurements from a camera.
+
+| File | Version | Payload | Total bytes |
+| --- | --- | --- | ---: |
+| SETTINGS | 0x4A | Settings, menu order, named temperatures | 1,640 |
+| CMODES | 0x06 | Custom mode configuration | 632 |
+| CMODES_* and AMODES_* | 0x4A | Camera state, settings, menu order | 952 |
+| PERSIST | 0x01 | Last script, page and exposure state | 20 |
+
+#### Verification
+
+GCC 16.2 passed the same layout checks against both the unmodified
+`20160404-10` headers and the fork. Development and release builds passed
+the image checks. A test moving `DPData` by four bytes failed as expected.
+With `-fno-short-enums`, `script_t` grew from one byte to four and
+`persist_t.last_script` moved from offset 1 to 4. The ABI check rejected
+the resulting 24-byte PERSIST record even though its version remained 1.
+
+#### Still to verify
+
+Both header checks used the same compiler. The original release binary
+and saved records are still needed to establish historical compatibility.
+The address checks cannot verify ROM contents or calling conventions
+on the camera.
+
 ### 2026-12-28 — Native Apple Silicon build
 
 [Commit 1a30817](https://github.com/phastier/400plus/commit/1a30817664e019aaeefdea89356a1bbc7b8f9364)

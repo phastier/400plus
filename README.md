@@ -107,6 +107,13 @@ enforces the memory limit. The checker verifies the architecture, entry
 point, branch to main, symbol resolution, layout, zeroed storage and
 agreement between ELF and BIN.
 
+Run `make check-abi` to check the target C types, structure layouts and
+selected function declarations without linking an image. `make check`
+also checks 14 absolute Canon and VxWorks symbol addresses in the ELF.
+These checks use the source declarations and the GCC 16 build as a
+baseline. See the [saved file layout notes](CHANGELOG.md#saved-file-layouts)
+before reusing settings from older builds.
+
 **Experimental build.** These checks cannot establish compatibility with
 Canon firmware, VxWorks or previously saved settings. Do not install this
 build on a camera until those checks and a hardware test plan are complete.

@@ -22,7 +22,7 @@ ASM := $(wildcard *.S vxworks/*.S firmware/*.S)
 SRC := $(wildcard *.c vxworks/*.c firmware/*.c)
 OBJ := $(addprefix build/,$(ASM:.S=.o) $(SRC:.c=.o))
 COMPILE := $(CC) $(ARCH) $(CPPFLAGS) -MMD -MP
-.PHONY: all check clean install release template FORCE
+.PHONY: all check check-abi clean install release template FORCE
 all: check languages.ini
 
 # Make 3.81 can miss timestamp changes within one second. Explicitly
@@ -50,7 +50,10 @@ AUTOEXEC.arm.elf: $(OBJ) link.script
 AUTOEXEC.BIN: AUTOEXEC.arm.elf
 	$(OBJCOPY) -O binary $< $@
 
-check: AUTOEXEC.BIN
+check-abi:
+	@$(CC) $(ARCH) $(CPPFLAGS) $(CFLAGS) -I. -fsyntax-only tools/check-abi.c
+
+check: check-abi AUTOEXEC.BIN
 	@sh tools/check-image.sh "$(CROSS_COMPILE)"
 
 languages.ini: languages.h languages/lang_tool.pl $(filter-out languages/new_lang.ini,$(wildcard languages/*.ini))

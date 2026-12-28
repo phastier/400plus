@@ -20,6 +20,26 @@ symbol() {
     test -n "$value" || fail "missing $1"
     echo "0x$value"
 }
+# Absolute RAM and ROM bindings from the 20160404-10 assembly stubs.
+# A matching address proves link consistency, not camera compatibility.
+binding() {
+    actual=$(symbol "$1")
+    test "$((actual))" -eq "$(($2))" || fail "$1 at $actual, expected $2"
+}
+binding DPData 0x16b60
+binding LensID 0x5884
+binding VramInfo 0xf490
+binding CreateTask 0xffb106cc
+binding CreateMessageQueue 0xffb0d068
+binding ReceiveMessageQueue 0xffb0d71c
+binding TryPostMessageQueue 0xffb0e45c
+binding FIO_OpenFile 0xffa9ea34
+binding FIO_ReadFile 0xffa9ea6c
+binding FIO_WriteFile 0xffa9ea84
+binding FIO_CloseFile 0xffa9ea90
+binding taskSpawn 0xffb3f718
+binding msgQSend 0xffb41b4c
+binding msgQReceive 0xffb41814
 start=$(symbol _start)
 main=$(symbol main)
 bss=$(symbol __bss_start)
